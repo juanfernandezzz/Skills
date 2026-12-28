@@ -1,0 +1,7 @@
+{
+  "name": "optimize-rust-performance",
+  "description": "Audita y optimiza aplicaciones Rust (latencia, CPU, memoria y tamaño) sin cambiar su funcionalidad.",
+  "author": {
+    "name": "Juan Fernández"
+  }
+}

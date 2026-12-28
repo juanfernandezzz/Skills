@@ -1,0 +1,56 @@
+{
+  "name": "juanfernandezzz-skills",
+  "interface": {
+    "displayName": "Skills de Juan Fernández"
+  },
+  "plugins": [
+    {
+      "name": "optimize-rust-performance",
+      "source": {
+        "source": "local",
+        "path": "./plugins/optimize-rust-performance"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "orquestar-proyecto-con-agentes",
+      "source": {
+        "source": "local",
+        "path": "./plugins/orquestar-proyecto-con-agentes"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "research-protocol",
+      "source": {
+        "source": "local",
+        "path": "./plugins/research-protocol"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "respuesta-condensada",
+      "source": {
+        "source": "local",
+        "path": "./plugins/respuesta-condensada"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "respuesta-condensada",
+  "description": "Responde como informe breve de decisión: veredicto, opciones, riesgo y siguiente paso.",
+  "author": {
+    "name": "Juan Fernández"
+  }
+}

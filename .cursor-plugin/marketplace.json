@@ -1,0 +1,31 @@
+{
+  "name": "juanfernandezzz-skills",
+  "owner": {
+    "name": "Juan Fernández"
+  },
+  "metadata": {
+    "description": "Skills de Juan Fernández para agentes de código"
+  },
+  "plugins": [
+    {
+      "name": "optimize-rust-performance",
+      "source": "./plugins/optimize-rust-performance",
+      "description": "Audita y optimiza aplicaciones Rust (latencia, CPU, memoria y tamaño) sin cambiar su funcionalidad."
+    },
+    {
+      "name": "orquestar-proyecto-con-agentes",
+      "source": "./plugins/orquestar-proyecto-con-agentes",
+      "description": "Orquesta proyectos con agentes, de la hipótesis a la entrega."
+    },
+    {
+      "name": "research-protocol",
+      "source": "./plugins/research-protocol",
+      "description": "Planifica, contrasta y cita investigaciones con fuentes primarias."
+    },
+    {
+      "name": "respuesta-condensada",
+      "source": "./plugins/respuesta-condensada",
+      "description": "Responde como informe breve de decisión: veredicto, opciones, riesgo y siguiente paso."
+    }
+  ]
+}

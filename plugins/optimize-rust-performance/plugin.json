@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "optimize-rust-performance",
+  "description": "Audita y optimiza aplicaciones Rust (latencia, CPU, memoria y tamaño) sin cambiar su funcionalidad.",
+  "author": { "name": "Juan Fernández" }
+}
