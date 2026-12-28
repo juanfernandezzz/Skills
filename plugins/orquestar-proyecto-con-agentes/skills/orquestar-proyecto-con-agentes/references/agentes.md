@@ -1,6 +1,24 @@
-# Agentes conocidos
+# Ficha del agente de código y agentes conocidos
 
-Léelo al completar la ficha del agente (sección 12 de `SKILL.md`).
+Léelo en el primer lote de un proyecto o de un agente nuevo (sección 12 de `SKILL.md`).
+
+## Ficha del agente
+
+El primer lote de un proyecto, o de un agente nuevo, es de solo lectura: completa esta ficha con la salida real y reporta lo que falte. Instalar algo va en un prompt aprobado. La ficha vive en `AGENTS.md`, sección Entorno.
+
+| Capacidad | Qué comprobar | Si falta |
+|---|---|---|
+| Identidad | Producto, versión, sistema y terminal | Sin esto no hay lote |
+| Instrucciones | Qué archivo lee al arrancar | Un archivo que apunte a `AGENTS.md` |
+| Skills | Carpetas que lee, cómo se invocan y cuáles están | La regla mínima de `skills.md` |
+| Permisos y guardas | Qué bloquea: push forzado, borrados, `reset --hard`, `clean`, descartes de todo el árbol | Protección de la rama principal en el servidor y la regla en `AGENTS.md` |
+| Contexto | Tamaño, cómo se mide, cuándo compacta y si `context-mode` responde (`ctx_doctor`) | Un lote por sesión, con handoff, y la regla mínima de contexto |
+| Subagentes | Si puede abrir un revisor con contexto limpio | Otra sesión, u otro proveedor |
+| Escritorio y navegador | Con qué los opera | El recorrido lo hace el Director, con pasos exactos |
+| GitHub y CI | Autenticación, permisos y cómo lee el resultado | Lo comprueba el Chat |
+| Relevo | Que el Chat puede abrirle una sesión, entregarle un lote y leer su informe | Relevo por el portapapeles; si no puede copiar, imprime el informe en un solo bloque |
+
+Las carpetas de skills de cada producto y la ficha conocida del PC de Juan están abajo. Son puntos de partida: confírmalos en la ficha.
 
 ## Dónde lee las skills cada producto
 
