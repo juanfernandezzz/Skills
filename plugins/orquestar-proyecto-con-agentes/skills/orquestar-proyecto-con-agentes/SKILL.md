@@ -74,10 +74,8 @@ Cada punto llega como un resumen listo para decidir: qué se hizo, qué falta de
 
 Cada hecho tiene un solo dueño; los demás documentos lo enlazan.
 
-En los archivos del Chat del proyecto (si el producto no tiene archivos persistentes, en `docs/proyecto/` del repo):
-- `PLAN-MAESTRO.md`: qué es, roles y productos, valores, decisiones del Director con sus palabras, skills elegidas, etapas con su «hecho cuando», riesgos y fuentes. Se lee entero al empezar cada hilo. Se versiona con fecha.
-
-En el repo:
+Todos viven en el repo del proyecto, no en los archivos del Chat:
+- `PLAN-MAESTRO.md`, en la rama de memoria, junto a `.lore/`: qué es, roles y productos, valores, decisiones del Director con sus palabras, skills elegidas, etapas con su «hecho cuando», riesgos y fuentes. Se lee entero al empezar cada hilo. Se versiona con fecha. Lo escribe solo quien orquesta, como la memoria.
 - `AGENTS.md`: arranque, valores, lo que no se negocia, evidencia, comprobaciones, git, skills por etapa, contexto, cuándo escalar, idioma y entorno. Corto: solo lo vigente que el agente no pueda averiguar mirando el repo. Una línea dice dónde está la memoria y cómo leerla. Si el agente lee otro archivo de instrucciones, ese archivo solo apunta a este (por ejemplo, `CLAUDE.md` con `@AGENTS.md`).
 - `CONTEXT.md` (glosario) y `docs/adr/NNNN-tema.md`: una decisión de arquitectura por archivo. Los redacta el Chat y van literales en el prompt.
 - `openspec/specs/CAPACIDAD/spec.md`: requisitos e invariantes, cada uno con cómo se prueba.

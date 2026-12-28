@@ -6,7 +6,7 @@ Adapta las etapas al proyecto y omite las que no apliquen, con su motivo en el p
 
 | Etapa | Quién | Hecho cuando |
 |---|---|---|
-| E0 · Infraestructura | Chat y agente | El repo existe, `AGENTS.md` está subido, la ficha del agente (`agentes.md`) está comprobada, la rama de memoria con `.lore/` existe y las skills del proyecto están elegidas [selección] [instrucciones] [memoria] |
+| E0 · Infraestructura | Chat y agente | El repo existe, `AGENTS.md` está subido, la ficha del agente (`agentes.md`) está comprobada, la rama de memoria con `PLAN-MAESTRO.md` y `.lore/` existe y las skills del proyecto están elegidas [selección] [instrucciones] [memoria] |
 | E1 · Línea base | Agente | Lo que existe tiene números medidos, con sus condiciones y el comando que los repite [medición] |
 | E2 · Inventario | Agente; el Chat completa | Cada función, regla y formato tiene su prueba, y el Chat revisó una muestra de citas al azar [inventario] |
 | E3 · Prototipos | Agente | Una tabla comparativa medida responde la pregunta, y hay un ADR [prototipo] [medición] [fuentes] |
