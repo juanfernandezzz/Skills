@@ -1,6 +1,6 @@
 {
   "name": "orquestar-proyecto-con-agentes",
-  "description": "Orquesta proyectos con agentes, de la hipótesis a la entrega.",
+  "description": "Orquesta proyectos con agentes, de la hipótesis a la entrega. Por defecto, con relevo directo y context-mode; con codemode, en una terminal con Code Mode.",
   "author": {
     "name": "Juan Fernández"
   }
