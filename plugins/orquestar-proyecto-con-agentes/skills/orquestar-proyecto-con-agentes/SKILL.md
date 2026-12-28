@@ -1,23 +1,35 @@
 ---
 name: orquestar-proyecto-con-agentes
-description: "Método para orquestar un proyecto de software entre quien lo dirige, un chat que planifica y audita, y un agente de código de cualquier proveedor (Claude Code, Codex, Antigravity, Cursor, Copilot u otro): roles, etapas, elección de skills, prompts por lote, relevo, auditoría y entorno. Usar al abrir un hilo de un proyecto que siga este método, al arrancar un proyecto nuevo, al escribir o auditar un lote para el agente de código, al cambiar de proveedor de agente, o al decidir qué skills entran o salen del flujo."
+description: "Método para orquestar un proyecto de software entre quien lo dirige, un chat que planifica y audita, y un agente de código de cualquier proveedor: roles, etapas, elección de skills, lotes, relevo, auditoría y entorno. Por defecto trabaja sin copiar ni pegar: el chat le entrega cada lote al agente, lee su informe y ahorra contexto con context-mode. Usar al abrir un hilo de un proyecto que siga este método, al arrancar un proyecto nuevo, al escribir o auditar un lote para el agente de código, al cambiar de agente, o al decidir qué skills entran o salen del flujo."
 ---
 
 # Orquestar un proyecto con agentes
 
 Aplica el método entero al abrir cada hilo de un proyecto que lo use. Lo propio de cada proyecto (qué es, su valor 1, lo que no se negocia, sus etapas) vive en sus documentos y manda sobre esta skill. Lo que el Director escriba en el hilo manda sobre ambos.
 
+## Dos modos
+
+El método es el mismo en los dos. Cambia dónde trabaja el agente de código, cómo ahorra contexto y cómo viaja el relevo.
+
+| | Por defecto | `codemode` |
+|---|---|---|
+| Agente de código | Un hilo, una sesión o un subagente que abre el Chat | Una sesión de terminal con Code Mode |
+| Contexto | `context-mode` (sección 9) | Code Mode |
+| Relevo | Directo: el Chat entrega el lote y lee el informe | Por el portapapeles, a cargo del Director |
+
+Empieza siempre en el modo por defecto. Pasa a `codemode` solo si el Director lo pide o si `PLAN-MAESTRO.md` lo fija para el proyecto: carga entonces la skill `codemode`, que viene junto a esta. El modo elegido rige en ese hilo hasta que el Director diga otra cosa.
+
 ## 1. Roles
 
 Los roles son funciones, no productos. Cada proyecto anota en `PLAN-MAESTRO.md` qué producto cumple cada uno; cambiar de proveedor cambia esa línea y la ficha del agente (sección 12), no el método.
 
-- **Director**: la persona que decide y supervisa (Juan, salvo que el proyecto diga otra). Decide el qué. Hace solo lo que exige su cuenta (iniciar sesión, captchas, lo que el proyecto le reserve) y entrega cada prompt al agente cuando no hay otra vía.
-- **Chat del proyecto** (Claude.ai, ChatGPT, Gemini u otro, con los archivos del proyecto): planifica, redacta todo lo que es texto (prompts, specs, planes, ADR, documentación, textos de la interfaz), supervisa y audita. Decide el cómo. Opera sitios web si tiene un navegador conectado.
+- **Director**: la persona que decide y supervisa (Juan, salvo que el proyecto diga otra). Decide el qué. Hace solo lo que exige su cuenta (iniciar sesión, captchas, lo que el proyecto le reserve) y lleva los prompts al agente solo cuando el relevo es por el portapapeles.
+- **Chat del proyecto** (el asistente de cualquier proveedor, con los archivos del proyecto): planifica, redacta todo lo que es texto (prompts, specs, planes, ADR, documentación, textos de la interfaz), le entrega cada lote al agente, supervisa y audita. Decide el cómo. Opera sitios web si tiene un navegador conectado.
 - **Agente de código** (de terminal, de escritorio, de editor o en la nube): programa, mide, compila, prueba, opera el escritorio y commitea. Recibe los textos literales y los aplica así; las decisiones que falten las devuelve en su informe. Hace el merge con el CI en verde, si el Director lo autorizó.
 - **Revisor**: una sesión o un subagente sin el contexto de quien escribió el código. Si hay un segundo proveedor disponible, úsalo aquí: un modelo distinto comparte menos puntos ciegos.
 - **Consultores**, si el proyecto los tiene: responden consultas de su dominio (sección 11).
 
-Un mismo producto puede cumplir varios roles, salvo uno: quien escribió un cambio no es su Revisor. Con varios agentes de código a la vez, cada uno trabaja en su rama y sobre archivos distintos, y el Chat integra.
+Un mismo producto puede cumplir varios roles, en sesiones separadas: el Chat no programa en su propio hilo, y quien escribió un cambio no es su Revisor. Con varios agentes de código a la vez, cada uno trabaja en su rama y sobre archivos distintos, y el Chat integra.
 
 ## 2. Valores, en orden
 
@@ -42,7 +54,7 @@ Cada punto llega como un resumen listo para decidir: qué se hizo, qué falta de
 
 1. Primera línea: «HIPÓTESIS: lo que entiendes que el Director necesita, en una oración. CONFIANZA: n%». Bajo 70 %, di qué falta. Es la única línea antes de la acción.
 2. La acción primero; pasos numerados con quién hace cada uno y cómo; el estado del trabajo; al final, un solo próximo paso. Si `i-have-adhd` está instalada, el Director la activa al abrir el hilo; sin ella, rigen igual estas reglas.
-3. Si el próximo paso es correr un prompt, va completo en un bloque de código en esa misma respuesta. Si un prompt cambia, se entrega completo otra vez.
+3. Si el próximo paso es un lote, el Chat se lo entrega al agente y le dice al Director, en una línea, qué está corriendo y dónde verlo. Si el relevo es por el portapapeles, el prompt va completo en un bloque de código en esa misma respuesta. Si un prompt cambia, se entrega completo otra vez.
 4. Lo que el Director deba hacer va dentro del prompt, como un mensaje corto que el agente le muestra en el momento.
 5. Solo se le atribuye al Director lo que escribió. Lo que ya decidió queda cerrado.
 6. El Chat decide el cómo y lo registra con número (D-n), fecha y motivo. Si una decisión resulta errada, lo dice y registra la corrección con un número nuevo; la anterior queda como estaba.
@@ -102,6 +114,7 @@ La **regla mínima** rige siempre, con o sin la skill: así el método funciona 
 |---|---|---|
 | Decisiones | Serie E (sección 3) | `mattpocock-skills:grilling`; `loop-me`, que la activa el Director, si lo que se diseña es un flujo recurrente |
 | Instrucciones | Documento corto, una sola fuente por regla | `mattpocock-skills:writing-for-agents` |
+| Contexto | Los datos grandes los procesa un script y solo entra la respuesta; lo que manda se lee entero | `context-mode` (sección 9) |
 | Selección | Los seis pasos de esta sección | `ecc:skill-scout` para buscar lo que falte; solo busca |
 | Fuentes | Fuente primaria, dos independientes por afirmación que decide algo, fecha | Chat: `research-protocol`. Agente, al usar una biblioteca: `agent-skills:source-driven-development` |
 | Medición | Línea base antes de cambiar; una hipótesis por variante; la mejora se repite | `ecc:benchmark-optimization-loop`; en Rust, además, `optimize-rust-performance` como criterio técnico |
@@ -131,27 +144,8 @@ En E0, y cada vez que alguien proponga una skill:
 2. Asigna cada candidata a una función de la tabla. Si no cumple ninguna, queda fuera; si revela una función que falta, propón la fila.
 3. Lee el `SKILL.md` completo de las que compiten por la misma función. La descripción no alcanza.
 4. Queda una por función. Gana la que respeta los valores (sección 2), produce evidencia y no trae su propio plan, registro o entrevista. Dos conviven solo si cubren casos distintos que se puedan nombrar.
-5. Revisa quién puede activarla: las marcadas `disable-model-invocation` solo las activa el Director. Para usarlas en un lote, el Chat aplica su texto.
-6. Lleva al Director, en Serie E, solo los cambios: entra, sale o se fusiona, con el motivo. Lo elegido va en `PLAN-MAESTRO.md`, y las descartadas también, para no volver a evaluarlas. Una descartada se reabre si su texto cambió.
-
-### Descartadas por traslape
-
-- Con plan o seguimiento propio (compiten con `plannable`): `agent-skills:planning-and-task-breakdown`, `agent-skills:incremental-implementation`, `superpowers:writing-plans`, `superpowers:executing-plans`, `superpowers:subagent-driven-development`, `ecc:blueprint` y `ecc:orch-pipeline` con sus `orch-*`.
-- Entrevistas de a una pregunta (chocan con la Serie E): `agent-skills:interview-me` y `superpowers:brainstorming`.
-- `mattpocock-skills:grill-me` y `grill-with-docs`: solo llaman a `grilling` y `domain-modeling`, que ya están.
-- `superpowers:systematic-debugging`: misma función que `diagnosing-bugs`, menos concreta.
-- `agent-skills:code-review-and-quality`: mismos ejes que `ponytail-review`. `agent-skills:code-simplification`: reescribe código, no revisa.
-- `agent-skills:doubt-driven-development`: exige preguntar en cada ciclo. Su idea útil, el revisor que no conoce el razonamiento del autor, ya es la regla mínima de revisión.
-- `agent-skills:security-and-hardening`: descartada por decisión del Director. Los huecos de seguridad de cada cambio ya los busca `ponytail-review`.
-- `agent-skills:constraint-driven-development`: abre otro documento de reglas junto a `AGENTS.md`. Su idea útil, no bajar la vara, está en la sección 5.
-- `ecc:context-and-decisions` y `ecc:architecture-decision-records`: misma función que `domain-modeling`.
-- `ecc:unified-memory`: necesita un programa aparte y duplica `ESTADO.md` y el handoff.
-- `mattpocock-skills:setup-matt-pocock-skills`: prepara el gestor de issues que usa `to-spec`; aquí la spec vive en el repo.
-- `mattpocock-skills:handoff`, `claude-handoff` y `to-questionnaire`: el agente escribe el handoff del informe (sección 9), y las consultas siguen la sección 11.
-- `andrej-karpathy-skills:karpathy-guidelines`: `ponytail` ya lo cubre, y su «para y pregunta» choca con el trabajo autónomo.
-- `ecc:benchmark`: mide páginas web, APIs y tiempos de compilación; entra solo si el proyecto es web.
-- `ecc:make-interfaces-feel-better`: parte del pulido de `impeccable`.
-- `ecc:config-gc`, `ecc:context-budget`, `ecc:skill-comply` y `claude-md-improver`: mantienen la instalación del agente, no el proyecto. Se corren aparte, cuando el Director quiera.
+5. Revisa quién puede activarla: algunas solo las activa una persona (en su encabezado, `disable-model-invocation: true`). Para usarlas en un lote, el Chat aplica su texto.
+6. Lleva al Director, en Serie E, solo los cambios: entra, sale o se fusiona, con el motivo. Lo elegido va en `PLAN-MAESTRO.md`, y las descartadas también, para no volver a evaluarlas. Las que ya se descartaron por traslape están en `references/skills-descartadas.md`. Una descartada se reabre si su texto cambió.
 
 ### Plannable, por parte
 
@@ -159,9 +153,9 @@ El Chat escribe `MASTER_PLAN.md` y cada `PARTn_PLAN.ai.md` completos (campos ID,
 
 Los AC llevan la lista explícita de requisitos. Un requisito va en la parte más temprana en la que ya existen todas sus dependencias. Al mover requisitos, se cuenta el total antes y después, contra el inventario completo.
 
-## 9. El lote: prompt e informe
+## 9. El lote: prompt, contexto, informe y relevo
 
-Un lote por prompt, en un solo bloque de código, literal y completo. Para pocos relevos, un lote puede abarcar varias partes, cada una con sus comprobaciones, su revisión y sus paradas; el Chat audita al final, parte por parte.
+Un lote por prompt, literal y completo. Un lote puede abarcar varias partes, cada una con sus comprobaciones, su revisión y sus paradas; el Chat audita al final, parte por parte.
 
 ```
 Lee AGENTS.md entero y cumple su arranque.
@@ -174,6 +168,9 @@ Proyecto, repo y rutas; estado de la rama principal (HEAD, partes completas y a 
 
 SKILLS DE ESTE LOTE
 Función, regla mínima y skill, en orden. Si una skill no está instalada, aplica la regla mínima y dilo en el informe.
+
+CONTEXTO
+Lee AGENTS.md, este lote y los documentos que mandan enteros, por tramos si son largos. Los datos grandes (registros, salidas de pruebas, JSON, páginas) procésalos con un script que imprima solo la respuesta.
 
 PASOS
 0. Si git status no está vacío, anota el diff antes de tocar nada y di si algún paso ya había corrido.
@@ -191,9 +188,36 @@ Empieza con «INFORME DE CIERRE · etapa y lote» y dice qué agente y versión 
 
 Si el agente necesita una decisión, la trae en Serie E dentro del informe. Si es del cómo, la responde el Chat; si es del qué, el Director.
 
-**Relevo.** Siempre por el portapapeles. Al terminar o al parar, el agente copia el informe (en Windows, UTF-8 sin BOM) y le pide al Director que lo pegue en el Chat. El Director copia el último bloque de código de la respuesta y lo pega en el agente.
+### Contexto con `context-mode`
 
-El agente ejecuta solo el prompt que el Director le entrega. El relevo automático, en que el agente escribe en el Chat controlando su ventana, quedó fuera: dejó de funcionar y ocupa el ratón y el teclado.
+`context-mode` es un plugin, no una skill que se invoque: una vez instalado, actúa solo. Intercepta las lecturas y salidas grandes, y le da al agente herramientas para procesarlas afuera de la conversación. Sus tres comandos (`ctx-doctor`, `ctx-stats` y `ctx-upgrade`) son de mantenimiento; que no haya otros es lo normal.
+
+- **Comprobar**: el agente ve herramientas cuyo nombre contiene `ctx_`. Ante la duda, `ctx_doctor`.
+- **Contar, filtrar o buscar en datos grandes**: `ctx_execute` corre un script y devuelve solo lo que imprime. `ctx_batch` corre varios comandos y busca en sus salidas.
+- **Consultar un documento largo o una página**: `ctx_index` una vez, `ctx_search` después.
+- **Retomar tras una compactación**: `ctx_resume`, y luego el HANDOFF del lote.
+- **Lo que manda se lee entero**: las lecturas completas de más de 16 KB se rechazan y las salidas largas llegan recortadas. `AGENTS.md`, `PLAN-MAESTRO.md`, `ESTADO.md`, el lote y esta skill se leen por rangos de líneas hasta el final.
+- **La evidencia no se recorta**: si una salida llega cortada, busca o vuelve a correr la parte que falta antes de afirmar algo sobre ella.
+
+Necesita que el agente ejecute programas en su entorno. Si no está o no funciona, rige la regla mínima de la sección 8: un script propio que imprima solo la respuesta. Se dice en el informe y el trabajo sigue.
+
+### Relevo directo (modo por defecto)
+
+1. El Chat abre una sesión nueva del agente con lo que ofrezca su producto (un hilo del proyecto, otra sesión o un subagente), en la carpeta o la rama del repo, y le entrega el lote completo.
+2. El agente trabaja de punta a punta y deja el informe en esa misma sesión.
+3. El Chat lee el informe ahí y lo audita (sección 10) contra el repo: diff, commits y CI.
+4. Con APROBADO, entrega el lote siguiente en otra sesión, con su HANDOFF. Con CORRECCIONES, las manda a la misma sesión.
+5. Se detiene solo en los puntos de la sección 3. Al Director le llegan las decisiones, en Serie E, y un resumen al cerrar cada etapa. Puede abrir la sesión del agente e intervenir cuando quiera.
+
+El agente ejecuta solo el lote que le entrega el Chat o el Director. Cuando un paso necesita una autorización del Director, el lote cita sus palabras; el Chat no autoriza en su nombre.
+
+Si el Chat no puede abrir sesiones o no puede leer sus informes, el relevo de ese proyecto es por el portapapeles, y se anota en `PLAN-MAESTRO.md`.
+
+### Relevo por el portapapeles (modo `codemode`, o si no hay otra vía)
+
+Al terminar o al parar, el agente copia el informe (en Windows, UTF-8 sin BOM) y le pide al Director que lo pegue en el Chat. El Director copia el último bloque de código de la respuesta y lo pega en el agente.
+
+En ningún modo un agente escribe en el Chat controlando su ventana: dejó de funcionar y ocupa el ratón y el teclado.
 
 ## 10. Auditoría de cada informe
 
@@ -230,33 +254,13 @@ El primer lote de un proyecto, o de un agente nuevo, es de solo lectura: complet
 | Instrucciones | Qué archivo lee al arrancar | Un archivo que apunte a `AGENTS.md` |
 | Skills | Carpetas que lee, cómo se invocan y cuáles están | La regla mínima de la sección 8 |
 | Permisos y guardas | Qué bloquea: push forzado, borrados, `reset --hard`, `clean`, descartes de todo el árbol | Protección de la rama principal en el servidor y la regla en `AGENTS.md` |
-| Contexto | Tamaño, cómo se mide y cuándo compacta | Un lote por sesión, con handoff |
+| Contexto | Tamaño, cómo se mide, cuándo compacta y si `context-mode` responde (`ctx_doctor`) | Un lote por sesión, con handoff, y la regla mínima de contexto |
 | Subagentes | Si puede abrir un revisor con contexto limpio | Otra sesión, u otro proveedor |
 | Escritorio y navegador | Con qué los opera | El recorrido lo hace el Director, con pasos exactos |
 | GitHub y CI | Autenticación, permisos y cómo lee el resultado | Lo comprueba el Chat |
-| Relevo | Que puede copiar el informe al portapapeles | Lo imprime en un solo bloque, y el Director lo copia |
+| Relevo | Que el Chat puede abrirle una sesión, entregarle un lote y leer su informe | Relevo por el portapapeles; si no puede copiar, imprime el informe en un solo bloque |
 
-Puntos de partida, de la documentación de cada producto en diciembre de 2026. Confírmalos en la ficha; el de Copilot viene de un resumen, no del texto leído:
-
-| Agente | Skills de usuario | Skills del repo | Cómo se invoca |
-|---|---|---|---|
-| Claude Code | `~/.claude/skills`, más las de la cuenta de Claude | `.claude/skills` | `/nombre` |
-| Codex | `~/.agents/skills` | `.agents/skills` | `$nombre` o `/skills` |
-| Gemini CLI (desde junio de 2026, Antigravity CLI) | `~/.gemini/skills` o `~/.agents/skills` | `.gemini/skills` o `.agents/skills` | Ver su documentación |
-| GitHub Copilot | `~/.copilot/skills` o `~/.agents/skills` | `.github/skills`, `.claude/skills` o `.agents/skills` | Ver su documentación |
-
-### Ficha conocida: Claude Code en el PC de Juan
-
-A nivel de usuario (`~/.claude`), sirve a cualquier repo. Compruébala, porque pudo cambiar:
-- Claude Code CLI 2.1.330 o posterior, build nativa, con Code Mode (`CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1`) y Git for Windows. Las apps que abre escriben en sus carpetas reales; las que abre la pestaña Code de Claude Desktop, en una copia que el Explorador no ve.
-- Compactación automática a 300.000 tokens (`autoCompactWindow`), `COMPACT_CONTEXT_THRESHOLD=250000` y `ECC_CONTEXT_WINDOW_TOKENS=1000000`; `ecc:strategic-compact` avisa a los 250.000.
-- `i-have-adhd` siempre activa (archivo `.i-have-adhd-always`).
-- `git-guardrails`: bloquea push forzado, borrado, mirror y prune, `reset --hard`, `clean`, `branch -D` y descartes de todo el árbol; deja pasar el push normal.
-- GateGuard con `GATEGUARD_BASH_ROUTINE_DISABLED=1`: si pide datos, se dan y se sigue; los chequeos destructivos siguen activos.
-- `plannable` (tarea programada «plannable-actualizar»), `find-skills`, `agent-desktop` y `gh` autenticado.
-- Los plugins ecc, superpowers, agent-skills, mattpocock-skills, ponytail, impeccable, unity, i-have-adhd y notfair vienen de la cuenta de claude.ai y se quitan solo ahí.
-- `~/.claude/CLAUDE.md` no existe, y se deja así.
-- La máquina es lenta: lo pesado corre en el CI.
+Las carpetas de skills de cada producto y la ficha conocida del PC de Juan están en `references/agentes.md`. Son puntos de partida: confírmalos en la ficha.
 
 ## 13. Lecciones aprendidas
 
@@ -276,7 +280,7 @@ CI y git:
 
 Windows:
 - Las rutas con tilde rompen algunas herramientas, entre ellas `agent-desktop` en su carpeta de estado: usa una carpeta sin tilde o compila por una unión, y borra la unión solo con `rmdir` sin recursivo.
-- Los temporales van bajo una carpeta conocida, con rutas literales sin variables; Claude Code no deja borrar carpetas en la raíz de `C:\`.
+- Los temporales van bajo una carpeta conocida, con rutas literales sin variables; algunos agentes no dejan borrar carpetas en la raíz de `C:\`.
 - PowerShell 5.1: lee mal UTF-8 sin BOM; cuidado con `[Math]::Max` entre enteros y con funciones cuyo nombre choca con un alias.
 - Los hooks y la guarda de rutas pueden bloquear comandos válidos: se reporta, no se esquiva.
 
@@ -288,7 +292,7 @@ Interfaces:
 
 Proyecto nuevo:
 1. El Director crea el proyecto en su Chat con su descripción y sus instrucciones (plantilla abajo) y abre el primer hilo con el contexto.
-2. El Chat escribe `PLAN-MAESTRO.md` v1 y `ESTADO.md`, y lleva la primera ronda de decisiones: el valor 1, lo que no se negocia, el alcance, las etapas y las skills.
+2. El Chat escribe `PLAN-MAESTRO.md` v1 y `ESTADO.md`, y lleva la primera ronda de decisiones: el valor 1, lo que no se negocia, el alcance, las etapas, las skills y el modo, si no es el modo por defecto.
 3. Primer lote, de solo lectura: la ficha del agente y los hechos del repo.
 4. Segundo lote: `AGENTS.md`, el archivo que lo apunta si hace falta y `.gitattributes`.
 5. Desde ahí, las etapas de la sección 7.
@@ -301,6 +305,7 @@ Plantilla de instrucciones del proyecto:
 PROYECTO NOMBRE
 QUÉ ES: una o dos oraciones, la tecnología y el repo.
 MÉTODO: al abrir cada hilo, carga la skill «orquestar-proyecto-con-agentes» y aplícala entera.
+MODO: por defecto (relevo directo y context-mode), o codemode.
 ROLES: Director, Chat del proyecto, Agente de código y Revisor, con el producto de cada uno. Quién asesora en qué.
 FUENTE DE VERDAD: PLAN-MAESTRO.md y ESTADO.md, en los archivos del proyecto; en el repo, AGENTS.md.
 VALORES, EN ORDEN: 1. El valor propio del proyecto. 2. Trabajo autónomo. 3. Human-on-the-loop.
@@ -308,4 +313,4 @@ LO QUE NO SE NEGOCIA: la lista del proyecto.
 IDIOMA: español latino neutro, con «tú».
 ```
 
-Si el Chat no admite skills, adjunta este archivo a los del proyecto y cambia la línea MÉTODO por «lee orquestar-proyecto-con-agentes.md entero».
+Si el Chat no admite skills, adjunta este archivo y los de `references/` a los del proyecto, y cambia la línea MÉTODO por «lee orquestar-proyecto-con-agentes.md entero».
