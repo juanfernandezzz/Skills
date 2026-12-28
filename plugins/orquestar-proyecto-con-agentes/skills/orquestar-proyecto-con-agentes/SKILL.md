@@ -79,11 +79,13 @@ En los archivos del Chat del proyecto (si el producto no tiene archivos persiste
 - `ESTADO.md`: registro por etapa y decisiones posteriores al plan. Solo se agrega. En el estado manda este archivo.
 
 En el repo:
-- `AGENTS.md`: arranque, valores, lo que no se negocia, evidencia, comprobaciones, git, skills por etapa, contexto, cuándo escalar, idioma y entorno. Corto: solo lo vigente que el agente no pueda averiguar mirando el repo. Si el agente lee otro archivo de instrucciones, ese archivo solo apunta a este (por ejemplo, `CLAUDE.md` con `@AGENTS.md`).
+- `AGENTS.md`: arranque, valores, lo que no se negocia, evidencia, comprobaciones, git, skills por etapa, contexto, cuándo escalar, idioma y entorno. Corto: solo lo vigente que el agente no pueda averiguar mirando el repo. Una línea dice dónde está la memoria y cómo leerla. Si el agente lee otro archivo de instrucciones, ese archivo solo apunta a este (por ejemplo, `CLAUDE.md` con `@AGENTS.md`).
 - `CONTEXT.md` (glosario) y `docs/adr/NNNN-tema.md`: una decisión de arquitectura por archivo. Los redacta el Chat y van literales en el prompt.
 - `openspec/specs/CAPACIDAD/spec.md`: requisitos e invariantes, cada uno con cómo se prueba.
 - `MASTER_PLAN.md`, `plans/PARTn_PLAN.ai.md`, `PLAN_EVIDENCE.md` y `PLAN_STATE.md`: plannable (sección 8).
 - `bench/`: herramientas y resultados de medición.
+- `.lore/`, en la rama de memoria: la memoria del proyecto para cualquier agente (sección 9, Memoria y mapa).
+- `graphify-out/`, en la rama principal: el mapa del código (sección 9, Memoria y mapa).
 - `docs/SEGUNDA-PASADA.md`: lo que se deja para después, con fecha y qué prueba lo cierra. Solo se agrega.
 - `.gitattributes` con fin de línea LF.
 
@@ -93,7 +95,7 @@ Adapta las etapas al proyecto y omite las que no apliquen, con su motivo en el p
 
 | Etapa | Quién | Hecho cuando |
 |---|---|---|
-| E0 · Infraestructura | Chat y agente | El repo existe, `AGENTS.md` está subido, la ficha del agente (sección 12) está comprobada y las skills del proyecto están elegidas [selección] [instrucciones] |
+| E0 · Infraestructura | Chat y agente | El repo existe, `AGENTS.md` está subido, la ficha del agente (sección 12) está comprobada, la rama de memoria con `.lore/` existe y las skills del proyecto están elegidas [selección] [instrucciones] [memoria] |
 | E1 · Línea base | Agente | Lo que existe tiene números medidos, con sus condiciones y el comando que los repite [medición] |
 | E2 · Inventario | Agente; el Chat completa | Cada función, regla y formato tiene su prueba, y el Chat revisó una muestra de citas al azar [inventario] |
 | E3 · Prototipos | Agente | Una tabla comparativa medida responde la pregunta, y hay un ADR [prototipo] [medición] [fuentes] |
@@ -115,6 +117,8 @@ La **regla mínima** rige siempre, con o sin la skill: así el método funciona 
 | Decisiones | Serie E (sección 3) | `mattpocock-skills:grilling`; `loop-me`, que la activa el Director, si lo que se diseña es un flujo recurrente |
 | Instrucciones | Documento corto, una sola fuente por regla | `mattpocock-skills:writing-for-agents` |
 | Contexto | Los datos grandes los procesa un script y solo entra la respuesta; en archivos de código grandes, primero ubica los símbolos y después lee solo ese bloque; lo que manda se lee entero | `context-mode` (sección 9) |
+| Memoria | Un resumen corto que se lee primero; una entrada breve por hecho, que enlaza a su documento dueño; lo obsoleto se marca; solo escribe quien orquesta | `lore` (TheaDust/lore), con las reglas de la sección 9 |
+| Mapa del código | Un mapa de símbolos y dependencias, generado desde el código y no a mano, que se consulta antes de abrir archivos | Graphify (paquete `graphifyy`), con las reglas de la sección 9 |
 | Selección | Los seis pasos de esta sección | `ecc:skill-scout` para buscar lo que falte; solo busca |
 | Fuentes | Fuente primaria, dos independientes por afirmación que decide algo, fecha | Chat: `research-protocol`. Agente, al usar una biblioteca: `agent-skills:source-driven-development` |
 | Medición | Línea base antes de cambiar; una hipótesis por variante; la mejora se repite | `ecc:benchmark-optimization-loop`; en Rust, además, `optimize-rust-performance` como criterio técnico |
@@ -170,7 +174,7 @@ SKILLS DE ESTE LOTE
 Función, regla mínima y skill, en orden. Si una skill no está instalada, aplica la regla mínima y dilo en el informe.
 
 CONTEXTO
-Lee AGENTS.md, este lote y los documentos que mandan enteros, por tramos si son largos. Los datos grandes (registros, salidas de pruebas, JSON, páginas) procésalos con un script que imprima solo la respuesta.
+Lee AGENTS.md, este lote y los documentos que mandan enteros, por tramos si son largos. Lee .lore/SUMMARY.md y .lore/ESTADO-ACTUAL.md desde la rama de memoria. Para ubicar código, consulta el mapa de graphify-out/ antes de abrir archivos. Los datos grandes (registros, salidas de pruebas, JSON, páginas) procésalos con un script que imprima solo la respuesta.
 
 PASOS
 0. Si git status no está vacío, anota el diff antes de tocar nada y di si algún paso ya había corrido.
@@ -180,7 +184,7 @@ COMPROBACIÓN, CON LA SALIDA REAL
 La salida real de cada paso, incluido el caso de falla en rojo y después en verde.
 
 LÍMITES
-Solo lo de la lista. Si un criterio no se puede cumplir, o un hook o una comprobación bloquea, para y reporta. Nada destructivo. Las pruebas y los umbrales quedan como están. Lo propio del proyecto.
+Solo lo de la lista. Si un criterio no se puede cumplir, o un hook o una comprobación bloquea, para y reporta. Nada destructivo. Las pruebas y los umbrales quedan como están. No escribas en .lore/ ni regeneres el mapa, salvo que este lote lo pida. Lo propio del proyecto.
 
 INFORME DE CIERRE, EN UN SOLO BLOQUE
 Empieza con «INFORME DE CIERRE · etapa y lote» y dice qué agente y versión lo corrió. Trae la salida de la comprobación, las decisiones que tomó y por qué, lo que no pudo verificar y por qué, y termina con «HANDOFF PARA EL PRÓXIMO LOTE»: solo hechos comprobados, con su comando o archivo de origen, sin credenciales ni datos personales.
@@ -200,6 +204,27 @@ Si el agente necesita una decisión, la trae en Serie E dentro del informe. Si e
 - **La evidencia no se recorta**: si una salida llega cortada, busca o vuelve a correr la parte que falta antes de afirmar algo sobre ella.
 
 Necesita que el agente ejecute programas en su entorno. Si no está o no funciona, rige la regla mínima de la sección 8: un script propio que imprima solo la respuesta. Se dice en el informe y el trabajo sigue.
+
+### Memoria y mapa
+
+Son apoyo para retomar el trabajo, con cualquier agente y en cualquier sesión. No reemplazan a los documentos de la sección 6 ni al HANDOFF del lote.
+
+**Memoria en `.lore/`**
+- Vive en una rama de git dedicada solo a la memoria, no en las ramas de trabajo. Quien la lee no se cambia a esa rama: la lee desde ahí.
+- Sigue la estructura de `lore`: `SUMMARY.md`, el resumen que se lee primero; arquitectura, decisiones y convenciones, con una entrada breve por hecho; y `ESTADO-ACTUAL.md`, que se sobrescribe. Cada entrada resume y enlaza a su documento dueño (un ADR, una D-n de `ESTADO.md`, `PLAN-MAESTRO.md`). Si difieren, manda el documento dueño. Lo obsoleto se marca, no se borra.
+- La escribe solo quien orquesta (el Chat), al aprobar el informe de cierre de cada objetivo. Si el proyecto tiene dos orquestadores, cada uno redacta su versión y se fusionan en una antes de subirla. El agente de código la lee y no la escribe: no corre los flujos de `lore` que escriben.
+- Cada actualización registra qué se hizo, qué quedó comprobado y con qué, qué sigue, qué se descartó y por qué, y los desempates del Director con sus palabras.
+- Topes: `SUMMARY.md`, unas 40 líneas; `ESTADO-ACTUAL.md`, unas 60; ningún archivo de memoria pasa de unas 200. Si uno se pasa, se comprime o lo obsoleto se archiva.
+- Sin espejos: `lore` no escribe en `AGENTS.md` ni en los archivos que lo apuntan; `AGENTS.md` solo dice dónde está la memoria y cómo leerla.
+- Sin `lore` instalado, rige la regla mínima de la sección 8, con la misma estructura escrita a mano.
+
+**Mapa con Graphify**
+- Es apoyo, no memoria: muestra cómo se conecta el código, no qué se decidió. Todos los orquestadores y agentes leen el mismo mapa, en `graphify-out/` de la rama principal.
+- Se regenera solo al final de cada ronda, cuando todo está integrado en la rama principal; nunca en la rama de un agente, para que no choque en git. Lo regenera un solo agente, en un commit que trae solo el mapa.
+- Solo con código: sin documentos, PDF ni imágenes, porque esos Graphify se los manda a un modelo de lenguaje.
+- Sus ganchos automáticos (de git o del agente) quedan apagados.
+- El paquete oficial es `graphifyy` en PyPI, con doble y; los demás `graphify*` no son oficiales. Instalarlo va en un prompt aprobado (sección 12).
+- Si el mapa falta o quedó viejo, rige la regla mínima de Contexto: ubica los símbolos y lee solo ese bloque.
 
 ### Relevo directo (modo por defecto)
 
@@ -231,7 +256,7 @@ Antes de entregar el bloque siguiente, el Chat comprueba:
 7. Que la parte tuvo su revisión independiente.
 8. Que ninguna prueba, aviso o umbral se relajó para pasar.
 
-Después registra el avance y las decisiones en `ESTADO.md`. El veredicto es APROBADO, CORRECCIONES (un bloque solo con lo que falta) o BLOQUEADO (decisión del Director).
+Después registra el avance y las decisiones en `ESTADO.md`. El veredicto es APROBADO, CORRECCIONES (un bloque solo con lo que falta) o BLOQUEADO (decisión del Director). Con APROBADO, actualiza la memoria en `.lore/` (sección 9, Memoria y mapa).
 
 ## 11. Consultas a un consultor
 
@@ -294,7 +319,7 @@ Proyecto nuevo:
 1. El Director crea el proyecto en su Chat con su descripción y sus instrucciones (plantilla abajo) y abre el primer hilo con el contexto.
 2. El Chat escribe `PLAN-MAESTRO.md` v1 y `ESTADO.md`, y lleva la primera ronda de decisiones: el valor 1, lo que no se negocia, el alcance, las etapas, las skills y el modo, si no es el modo por defecto.
 3. Primer lote, de solo lectura: la ficha del agente y los hechos del repo.
-4. Segundo lote: `AGENTS.md`, el archivo que lo apunta si hace falta y `.gitattributes`.
+4. Segundo lote: `AGENTS.md`, el archivo que lo apunta si hace falta, `.gitattributes` y la rama de memoria con el `.lore/` inicial que redacta el Chat.
 5. Desde ahí, las etapas de la sección 7.
 
 Cambio de agente a mitad de proyecto: cierra el lote abierto con su informe, corre la ficha con el agente nuevo, ajusta las skills que no tenga y entrega el lote siguiente con el mismo HANDOFF. El plan, las specs y la evidencia no cambian.
