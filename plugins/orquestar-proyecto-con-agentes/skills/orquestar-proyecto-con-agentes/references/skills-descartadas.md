@@ -18,3 +18,4 @@ Léelo solo al elegir, sumar o descartar skills (sección 8 de `SKILL.md`). Una 
 - `ecc:benchmark`: mide páginas web, APIs y tiempos de compilación; entra solo si el proyecto es web.
 - `ecc:make-interfaces-feel-better`: parte del pulido de `impeccable`.
 - `ecc:config-gc`, `ecc:context-budget`, `ecc:skill-comply` y `claude-md-improver`: mantienen la instalación del agente, no el proyecto. Se corren aparte, cuando el Director quiera.
+- `tokenscalpel` (victormunoz-sec/tokenscalpel, código revisado el 2026-12-27, sin ejecutarlo): misma función que `context-mode`. No reconoce `fn` de Rust ni `public class` de C#, y al repetir un comando muestra solo las líneas nuevas, así que puede ocultar un error que sigue presente. Su idea útil, ubicar el símbolo antes de leer, ya es parte de la regla mínima de Contexto.

@@ -17,7 +17,7 @@ El método es el mismo en los dos. Cambia dónde trabaja el agente de código, c
 | Contexto | `context-mode` (sección 9) | Code Mode |
 | Relevo | Directo: el Chat entrega el lote y lee el informe | Por el portapapeles, a cargo del Director |
 
-Empieza siempre en el modo por defecto. Pasa a `codemode` solo si el Director lo pide o si `PLAN-MAESTRO.md` lo fija para el proyecto: carga entonces la skill `codemode`, que viene junto a esta. El modo elegido rige en ese hilo hasta que el Director diga otra cosa.
+Empieza siempre en el modo por defecto. Pasa a `codemode` solo si el Director lo pide o si `PLAN-MAESTRO.md` lo fija para el proyecto: carga entonces la skill `orquestar-proyecto-con-agentes-codemode`, que viene junto a esta. El modo elegido rige en ese hilo hasta que el Director diga otra cosa.
 
 ## 1. Roles
 
@@ -114,7 +114,7 @@ La **regla mínima** rige siempre, con o sin la skill: así el método funciona 
 |---|---|---|
 | Decisiones | Serie E (sección 3) | `mattpocock-skills:grilling`; `loop-me`, que la activa el Director, si lo que se diseña es un flujo recurrente |
 | Instrucciones | Documento corto, una sola fuente por regla | `mattpocock-skills:writing-for-agents` |
-| Contexto | Los datos grandes los procesa un script y solo entra la respuesta; lo que manda se lee entero | `context-mode` (sección 9) |
+| Contexto | Los datos grandes los procesa un script y solo entra la respuesta; en archivos de código grandes, primero ubica los símbolos y después lee solo ese bloque; lo que manda se lee entero | `context-mode` (sección 9) |
 | Selección | Los seis pasos de esta sección | `ecc:skill-scout` para buscar lo que falte; solo busca |
 | Fuentes | Fuente primaria, dos independientes por afirmación que decide algo, fecha | Chat: `research-protocol`. Agente, al usar una biblioteca: `agent-skills:source-driven-development` |
 | Medición | Línea base antes de cambiar; una hipótesis por variante; la mejora se repite | `ecc:benchmark-optimization-loop`; en Rust, además, `optimize-rust-performance` como criterio técnico |
