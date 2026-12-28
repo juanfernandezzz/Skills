@@ -1,5 +1,5 @@
 ---
-name: codemode
+name: orquestar-proyecto-con-agentes-codemode
 description: "Modo codemode del método orquestar-proyecto-con-agentes: el agente de código trabaja en una sesión de terminal con Code Mode y el relevo va por el portapapeles. Usar solo cuando el usuario pida el modo codemode o cuando el plan del proyecto lo fije; en los demás casos rige el modo por defecto de orquestar-proyecto-con-agentes."
 ---
 
