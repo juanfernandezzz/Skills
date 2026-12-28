@@ -6,7 +6,7 @@ Sirven para retomar el trabajo con cualquier agente y en cualquier sesión. La m
 
 ## Memoria en `.lore/`
 
-- Vive en una rama de git dedicada solo a la memoria, no en las ramas de trabajo. Quien la lee no se cambia a esa rama: la lee desde ahí.
+- Vive en una rama de git dedicada solo a la memoria, no en las ramas de trabajo; si el método tiene un plan maestro, va en esa misma rama, junto a `.lore/`. Quien la lee no se cambia a esa rama: la lee desde ahí.
 - Sigue la estructura de `lore`: `SUMMARY.md`, el resumen que se lee primero; arquitectura, decisiones y convenciones, con una entrada breve por hecho; y `ESTADO-ACTUAL.md`, que se sobrescribe con dónde va el trabajo. Cada entrada resume y enlaza a su documento dueño (un ADR, `PLAN-MAESTRO.md`). Si difieren, manda el documento dueño. Lo obsoleto se marca, no se borra.
 - Es el único registro del estado: no hay otro archivo de estado. Ahí viven el avance de cada etapa, con una entrada por cierre aprobado; las decisiones del Chat (D-n), con fecha y motivo; y las respuestas de los consultores (DA-n), con fecha y cita textual. Una decisión corregida no se edita: se marca obsoleta y la corrección entra con un número nuevo.
 - La escribe solo quien orquesta (en este método, el Chat), al aprobar el informe de cierre de cada objetivo. Las D-n y las DA-n las registra también solo quien orquesta, al tomarlas o recibirlas. Si el proyecto tiene dos orquestadores, cada uno redacta su versión y se fusionan en una antes de subirla. El agente de código la lee y no la escribe: no corre los flujos de `lore` que escriben.
