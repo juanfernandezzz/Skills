@@ -4,9 +4,9 @@ Léelo al arrancar un proyecto nuevo o al cambiar de agente a mitad de proyecto 
 
 Proyecto nuevo:
 1. El Director crea el proyecto en su Chat con su descripción y sus instrucciones (plantilla abajo) y abre el primer hilo con el contexto.
-2. El Chat redacta `PLAN-MAESTRO.md` v1 (se sube al repo en el paso 4) y lleva la primera ronda de decisiones: el valor 1, lo que no se negocia, el alcance, las etapas, las skills y el modo, si no es el modo por defecto.
-3. Primer lote, de solo lectura: la ficha del agente y los hechos del repo.
-4. Segundo lote: `AGENTS.md`, el archivo que lo apunta si hace falta, `.gitattributes` y la rama de memoria con `PLAN-MAESTRO.md` v1 y el `.lore/` inicial que redacta el Chat, con las decisiones tomadas hasta ahí.
+2. El Chat redacta `PLAN-MAESTRO.md` v1 (se sube al repo en el paso 4) y lleva la primera ronda de decisiones: el valor 1, lo que no se negocia, el alcance, las etapas, las skills, los chequeos (`chequeos.md`) y el modo, si no es el modo por defecto.
+3. Primer lote, de solo lectura: la ficha del agente y los hechos del repo, entre ellos sus lenguajes y lo que ya usa para formato, errores, tipos y pruebas.
+4. Segundo lote: `AGENTS.md`, el archivo que lo apunta si hace falta, `.gitattributes` y la rama de memoria con `PLAN-MAESTRO.md` v1 y el `.lore/` inicial que redacta el Chat, con las decisiones tomadas hasta ahí, y los chequeos con su job en el CI.
 5. Desde ahí, las etapas de `etapas.md`.
 
 Cambio de agente a mitad de proyecto: cierra el lote abierto con su informe, corre la ficha con el agente nuevo, ajusta las skills que no tenga y entrega el lote siguiente con el mismo HANDOFF. El plan, las specs y la evidencia no cambian.
