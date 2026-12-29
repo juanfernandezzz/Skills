@@ -24,8 +24,8 @@ Empieza siempre en el modo por defecto. Pasa a `codemode` solo si el Director lo
 Los roles son funciones, no productos. Cada proyecto anota en `PLAN-MAESTRO.md` qué producto cumple cada uno; cambiar de proveedor cambia esa línea y la ficha del agente (`references/agentes.md`), no el método.
 
 - **Director**: la persona que decide y supervisa (Juan, salvo que el proyecto diga otra). Decide el qué. Hace solo lo que exige su cuenta (iniciar sesión, captchas, lo que el proyecto le reserve) y lleva los prompts al agente solo cuando el relevo es por el portapapeles.
-- **Chat del proyecto** (el asistente de cualquier proveedor, con los archivos del proyecto): planifica, redacta todo lo que es texto (prompts, specs, planes, ADR, documentación, textos de la interfaz), le entrega cada lote al agente, supervisa y audita. Decide el cómo. Opera sitios web si tiene un navegador conectado.
-- **Agente de código** (de terminal, de escritorio, de editor o en la nube): programa, mide, compila, prueba, opera el escritorio y commitea. Recibe los textos literales y los aplica así; las decisiones que falten las devuelve en su informe. Hace el merge con el CI en verde, si el Director lo autorizó.
+- **Chat del proyecto** (el asistente de cualquier proveedor, con los archivos del proyecto): planifica, redacta todo lo que es texto (prompts, specs, planes, ADR, documentación, textos de la interfaz), le entrega cada lote al agente, supervisa, audita y abre el pull request. Decide el cómo. Opera sitios web si tiene un navegador conectado.
+- **Agente de código** (de terminal, de escritorio, de editor o en la nube): programa, mide, compila, prueba, opera el escritorio y commitea. Recibe los textos literales y los aplica así; las decisiones que falten las devuelve en su informe. Sube solo a la rama de su lote: no abre pull requests ni fusiona.
 - **Revisor**: una sesión o un subagente sin el contexto de quien escribió el código. Si hay un segundo proveedor disponible, úsalo aquí: un modelo distinto comparte menos puntos ciegos.
 - **Consultores**, si el proyecto los tiene: responden consultas de su dominio (`references/consultores.md`).
 
@@ -76,7 +76,7 @@ Cada hecho tiene un solo dueño; los demás documentos lo enlazan.
 
 Todos viven en el repo del proyecto, no en los archivos del Chat:
 - `PLAN-MAESTRO.md`, en la rama de memoria, junto a `.lore/`: qué es, roles y productos, valores, decisiones del Director con sus palabras, skills elegidas, etapas con su «hecho cuando», riesgos y fuentes. Se lee entero al empezar cada hilo. Se versiona con fecha. Lo escribe solo quien orquesta, como la memoria.
-- `AGENTS.md`: arranque, valores, lo que no se negocia, evidencia, comprobaciones, git, skills por etapa, contexto, cuándo escalar, idioma y entorno. Corto: solo lo vigente que el agente no pueda averiguar mirando el repo. Una línea dice dónde está la memoria y cómo leerla. Si el agente lee otro archivo de instrucciones, ese archivo solo apunta a este (por ejemplo, `CLAUDE.md` con `@AGENTS.md`).
+- `AGENTS.md`: arranque, valores, lo que no se negocia, evidencia, comprobaciones, git (con la regla de pull requests de la sección 9), skills por etapa, contexto, cuándo escalar, idioma y entorno. Corto: solo lo vigente que el agente no pueda averiguar mirando el repo. Una línea dice dónde está la memoria y cómo leerla. Si el agente lee otro archivo de instrucciones, ese archivo solo apunta a este (por ejemplo, `CLAUDE.md` con `@AGENTS.md`).
 - `CONTEXT.md` (glosario) y `docs/adr/NNNN-tema.md`: una decisión de arquitectura por archivo. Los redacta el Chat y van literales en el prompt.
 - `openspec/specs/CAPACIDAD/spec.md`: requisitos e invariantes, cada uno con cómo se prueba.
 - `MASTER_PLAN.md`, `plans/PARTn_PLAN.ai.md`, `PLAN_EVIDENCE.md` y `PLAN_STATE.md`: plannable (`references/plannable.md`).
@@ -105,10 +105,14 @@ Cada función del método tiene una regla mínima, que rige con o sin skill, y u
 1. El Chat abre una sesión nueva del agente con lo que ofrezca su producto (un hilo del proyecto, otra sesión o un subagente), en la carpeta o la rama del repo, y le entrega el lote completo.
 2. El agente trabaja de punta a punta y deja el informe en esa misma sesión.
 3. El Chat lee el informe ahí y lo audita (`references/auditoria.md`) contra el repo: diff, commits y CI.
-4. Con APROBADO, entrega el lote siguiente en otra sesión, con su HANDOFF. Con CORRECCIONES, las manda a la misma sesión.
+4. Con APROBADO, abre el pull request de esa rama y entrega el lote siguiente en otra sesión, con su HANDOFF. Con CORRECCIONES, las manda a la misma sesión.
 5. Se detiene solo en los puntos de la sección 3. Al Director le llegan las decisiones, en Serie E, y un resumen al cerrar cada etapa. Puede abrir la sesión del agente e intervenir cuando quiera.
 
 El agente ejecuta solo el lote que le entrega el Chat o el Director. Cuando un paso necesita una autorización del Director, el lote cita sus palabras; el Chat no autoriza en su nombre.
+
+### Pull requests y fusión
+
+Quien escribe código sube solo a su rama. El pull request lo abre solo quien orquesta, después de revisar todo (`references/auditoria.md`) y con los chequeos en verde. La fusión espera el sí del Director. Si un agente trabaja solo, sin Chat, cumple ese rol: revisa todo antes de abrir el pull request y no fusiona sin el sí del Director.
 
 Si el Chat no puede abrir sesiones o no puede leer sus informes, el relevo de ese proyecto es por el portapapeles, y se anota en `PLAN-MAESTRO.md`.
 

@@ -11,5 +11,6 @@ Antes de entregar el bloque siguiente, el Chat comprueba:
 6. Lo que no se pudo verificar: se cierra en el lote siguiente o se anota en `SEGUNDA-PASADA.md`.
 7. Que la parte tuvo su revisión independiente.
 8. Que ninguna prueba, aviso o umbral se relajó para pasar.
+9. Que los chequeos del CI están en verde en la rama del lote (`chequeos.md`).
 
-El veredicto es APROBADO, CORRECCIONES (un bloque solo con lo que falta) o BLOQUEADO (decisión del Director). Con APROBADO, registra el avance y las decisiones en la memoria `.lore/` del repo (`memoria-y-mapa.md`).
+El veredicto es APROBADO, CORRECCIONES (un bloque solo con lo que falta) o BLOQUEADO (decisión del Director). Con APROBADO, registra el avance y las decisiones en la memoria `.lore/` del repo (`memoria-y-mapa.md`) y abre el pull request de la rama del lote. La fusión espera el sí del Director (sección 9 de `SKILL.md`).
