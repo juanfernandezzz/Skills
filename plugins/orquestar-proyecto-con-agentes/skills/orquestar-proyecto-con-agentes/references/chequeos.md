@@ -109,7 +109,7 @@ Al armarlo:
 ## Que bloquee la fusión
 
 - En GitHub, la rama principal exige los dos jobs con una regla de protección o un ruleset. Activarla cambia la configuración del repo: va en un lote que aprueba el Director.
-- En un repo privado, GitHub aplica esas reglas solo con GitHub Pro, Team o Enterprise Cloud. Con el plan gratis, el bloqueo queda como regla en `AGENTS.md`: nadie fusiona con un chequeo en rojo, y el agente fusiona solo con el CI en verde (sección 1 de `SKILL.md`).
+- En un repo privado, GitHub aplica esas reglas solo con GitHub Pro, Team o Enterprise Cloud. Con el plan gratis, el bloqueo queda como regla en `AGENTS.md`: los agentes que escriben suben solo a su rama, solo quien orquesta abre el pull request, después de revisar todo y con los chequeos en verde, y la fusión espera el sí del Director (sección 9 de `SKILL.md`).
 
 ## Proyectos ya en marcha
 

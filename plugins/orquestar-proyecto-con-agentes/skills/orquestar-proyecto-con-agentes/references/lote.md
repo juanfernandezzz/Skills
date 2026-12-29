@@ -21,13 +21,13 @@ Lee AGENTS.md, este lote y los documentos que mandan enteros, por tramos si son 
 
 PASOS
 0. Si git status no está vacío, anota el diff antes de tocar nada y di si algún paso ya había corrido.
-1 en adelante. Los cambios exactos. Los textos van literales entre líneas ---8<---. Lo que el agente confirma leyendo antes de cambiar. Subir con git add por ruta y esperar el CI en verde.
+1 en adelante. Los cambios exactos. Los textos van literales entre líneas ---8<---. Lo que el agente confirma leyendo antes de cambiar. Subir a la rama del lote con git add por ruta y esperar el CI en verde. Sin pull request ni fusión.
 
 COMPROBACIÓN, CON LA SALIDA REAL
 La salida real de cada paso, incluido el caso de falla en rojo y después en verde.
 
 LÍMITES
-Solo lo de la lista. Si un criterio no se puede cumplir, o un hook o una comprobación bloquea, para y reporta. Nada destructivo. Las pruebas y los umbrales quedan como están. No escribas en .lore/ ni regeneres el mapa, salvo que este lote lo pida. Lo propio del proyecto.
+Solo lo de la lista. Si un criterio no se puede cumplir, o un hook o una comprobación bloquea, para y reporta. Nada destructivo. No abras pull requests ni fusiones: eso lo hace quien orquesta. Las pruebas y los umbrales quedan como están. No escribas en .lore/ ni regeneres el mapa, salvo que este lote lo pida. Lo propio del proyecto.
 
 INFORME DE CIERRE, EN UN SOLO BLOQUE
 Empieza con «INFORME DE CIERRE · etapa y lote» y dice qué agente y versión lo corrió. Trae la salida de la comprobación, las decisiones que tomó y por qué, lo que no pudo verificar y por qué, y termina con «HANDOFF PARA EL PRÓXIMO LOTE»: solo hechos comprobados, con su comando o archivo de origen, sin credenciales ni datos personales.
