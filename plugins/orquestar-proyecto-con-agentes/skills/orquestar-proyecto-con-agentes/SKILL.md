@@ -137,3 +137,7 @@ Antes de fijar una regla, al medir y al preparar CI, git, Windows o una interfaz
 ## 14. Arrancar un proyecto, o cambiar de agente
 
 Al arrancar un proyecto nuevo o cambiar de agente, lee `references/arranque.md`, con la plantilla de instrucciones del proyecto.
+
+## 15. Chequeos automáticos
+
+Al arrancar un proyecto, y al abrir cada hilo de uno cuyo repo tiene `AGENTS.md` y `.lore/` pero no sus chequeos, lee `references/chequeos.md`. El Chat propone una herramienta por tipo de chequeo para cada lenguaje del repo; con el sí del Director, un lote la anota en `AGENTS.md` y arma el job del CI que bloquea la fusión si algo falla, escriba quien escriba.
