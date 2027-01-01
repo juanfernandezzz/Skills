@@ -7,17 +7,17 @@ description: "Método para orquestar un proyecto de software entre quien lo diri
 
 Aplica el método entero al abrir cada hilo de un proyecto que lo use. Lo propio de cada proyecto (qué es, su valor 1, lo que no se negocia, sus etapas) vive en sus documentos y manda sobre esta skill. Lo que el Director escriba en el hilo manda sobre ambos.
 
-## Dos modos
+## Tres modos
 
-El método es el mismo en los dos. Cambia dónde trabaja el agente de código, cómo ahorra contexto y cómo viaja el relevo.
+El método es el mismo en los tres. Cambia dónde trabaja el agente de código, cómo ahorra contexto y cómo viaja el relevo.
 
-| | Por defecto | `codemode` |
-|---|---|---|
-| Agente de código | Un hilo, una sesión o un subagente que abre el Chat | Una sesión de terminal con Code Mode |
-| Contexto | `context-mode` (`references/context-mode.md`) | Code Mode |
-| Relevo | Directo: el Chat entrega el lote y lee el informe | Por el portapapeles, a cargo del Director |
+| | Por defecto | `codemode` | `multiagente` |
+|---|---|---|---|
+| Agente de código | Un hilo, una sesión o un subagente que abre el Chat | Una sesión de terminal con Code Mode | Uno a la vez, de proveedores que se turnan |
+| Contexto | `context-mode` (`references/context-mode.md`) | Code Mode | Como en el modo por defecto |
+| Relevo | Directo: el Chat entrega el lote y lee el informe | Por el portapapeles, a cargo del Director | Un `HANDOFF.md` en la rama de trabajo, que se guarda y se sube cuando el Director lo pide |
 
-Empieza siempre en el modo por defecto. Pasa a `codemode` solo si el Director lo pide o si `PLAN-MAESTRO.md` lo fija para el proyecto: carga entonces la skill `orquestar-proyecto-con-agentes-codemode`, que viene junto a esta. El modo elegido rige en ese hilo hasta que el Director diga otra cosa.
+Empieza siempre en el modo por defecto. Pasa a otro solo si el Director lo pide o si `PLAN-MAESTRO.md` lo fija para el proyecto; pedir el handoff para otro agente, o retomar el que dejó otro, es pedir `multiagente`. Carga entonces la skill del modo, que viene junto a esta: `orquestar-proyecto-con-agentes-codemode` u `orquestar-proyecto-con-agentes-multiagente`. El modo elegido rige en ese hilo hasta que el Director diga otra cosa.
 
 ## 1. Roles
 
@@ -82,6 +82,7 @@ Todos viven en el repo del proyecto, no en los archivos del Chat:
 - `MASTER_PLAN.md`, `plans/PARTn_PLAN.ai.md`, `PLAN_EVIDENCE.md` y `PLAN_STATE.md`: plannable (`references/plannable.md`).
 - `bench/`: herramientas y resultados de medición.
 - `.lore/`, en la rama de memoria: la memoria del proyecto para cualquier agente y el único registro del estado: avance por etapa, decisiones D-n y respuestas DA-n de los consultores. En el estado manda la memoria (`references/memoria-y-mapa.md`).
+- `HANDOFF.md`, en la rama de trabajo y solo en el modo `multiagente`: la foto del relevo entre agentes. Se borra antes del pull request.
 - `graphify-out/`, en la rama principal: el mapa del código (`references/memoria-y-mapa.md`).
 - `docs/SEGUNDA-PASADA.md`: lo que se deja para después, con fecha y qué prueba lo cierra. Solo se agrega.
 - `.gitattributes` con fin de línea LF.

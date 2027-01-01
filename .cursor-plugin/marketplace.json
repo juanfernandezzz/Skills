@@ -15,7 +15,7 @@
     {
       "name": "orquestar-proyecto-con-agentes",
       "source": "./plugins/orquestar-proyecto-con-agentes",
-      "description": "Orquesta proyectos con agentes, de la hipótesis a la entrega. Por defecto, con relevo directo y context-mode; con codemode, en una terminal con Code Mode."
+      "description": "Orquesta proyectos con agentes, de la hipótesis a la entrega. Por defecto, con relevo directo y context-mode; con codemode, en una terminal con Code Mode; con multiagente, pasando el proyecto de un proveedor a otro."
     },
     {
       "name": "research-protocol",

@@ -11,6 +11,7 @@ La **regla mínima** rige siempre, con o sin la skill: así el método funciona 
 | Contexto | Los datos grandes los procesa un script y solo entra la respuesta; en archivos de código grandes, primero ubica los símbolos y después lee solo ese bloque; lo que manda se lee entero | `context-mode` (`context-mode.md`) |
 | Memoria | Un resumen corto que se lee primero; una entrada breve por hecho, que enlaza a su documento dueño; lo obsoleto se marca; solo escribe quien orquesta | `lore` (TheaDust/lore), con las reglas de `memoria-y-mapa.md` |
 | Mapa del código | Un mapa de símbolos y dependencias, generado desde el código y no a mano, que se consulta antes de abrir archivos | Graphify (paquete `graphifyy`), con las reglas de `memoria-y-mapa.md` |
+| Relevo entre proveedores | El trabajo y un `HANDOFF.md` subidos a la rama cuando el Director lo pide; quien llega los compara con git antes de seguir | `cross-agent-handoff` (kristianrolando/cross-agent-handoff), solo en el modo `multiagente` y con sus reglas |
 | Selección | Los seis pasos de «Elegir, sumar o descartar», abajo | `ecc:skill-scout` para buscar lo que falte; solo busca |
 | Fuentes | Fuente primaria, dos independientes por afirmación que decide algo, fecha | Chat: `research-protocol`. Agente, al usar una biblioteca: `agent-skills:source-driven-development` |
 | Medición | Línea base antes de cambiar; una hipótesis por variante; la mejora se repite | `ecc:benchmark-optimization-loop`; en Rust, además, `optimize-rust-performance` como criterio técnico |
