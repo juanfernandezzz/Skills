@@ -27,7 +27,7 @@ COMPROBACIÓN, CON LA SALIDA REAL
 La salida real de cada paso, incluido el caso de falla en rojo y después en verde.
 
 LÍMITES
-Solo lo de la lista. Si un criterio no se puede cumplir, o un hook o una comprobación bloquea, para y reporta. Nada destructivo. No abras pull requests ni fusiones: eso lo hace quien orquesta. Las pruebas y los umbrales quedan como están. No escribas en .lore/ ni regeneres el mapa, salvo que este lote lo pida. Lo propio del proyecto.
+Solo lo de la lista. Si un criterio no se puede cumplir, o un hook o una comprobación bloquea, para y reporta. Nada destructivo. No abras pull requests ni fusiones: eso lo hace quien orquesta. Las pruebas y los umbrales quedan como están. No escribas en .lore/ ni regeneres el mapa, salvo que este lote lo pida. Si el Director te pide el handoff para otro agente, sube tu trabajo y HANDOFF.md a la rama del lote. Lo propio del proyecto.
 
 INFORME DE CIERRE, EN UN SOLO BLOQUE
 Empieza con «INFORME DE CIERRE · etapa y lote» y dice qué agente y versión lo corrió. Trae la salida de la comprobación, las decisiones que tomó y por qué, lo que no pudo verificar y por qué, y termina con «HANDOFF PARA EL PRÓXIMO LOTE»: solo hechos comprobados, con su comando o archivo de origen, sin credenciales ni datos personales.

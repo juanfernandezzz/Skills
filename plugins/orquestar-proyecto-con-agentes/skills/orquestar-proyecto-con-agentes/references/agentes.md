@@ -31,11 +31,21 @@ Puntos de partida, de la documentación de cada producto en diciembre de 2026. C
 | Gemini CLI (desde junio de 2026, Antigravity CLI) | `~/.gemini/skills` o `~/.agents/skills` | `.gemini/skills` o `.agents/skills` | Ver su documentación |
 | GitHub Copilot | `~/.copilot/skills` o `~/.agents/skills` | `.github/skills`, `.claude/skills` o `.agents/skills` | Ver su documentación |
 
+### En la nube y en la web
+
+Una sesión en la nube no ve las skills ni los archivos del PC: solo el repo y lo que esté en la cuenta. Leído en la documentación de cada producto el 2027-01-01, sin probarlo:
+
+| Agente | Skills que ve | Ojo con |
+|---|---|---|
+| Claude (claude.ai y Claude Code en la web) | Las de la cuenta, que se agregan como marketplace, y `.claude/skills` del repo | No lee `.agents/skills`, y un hilo de un proyecto puede saltarse las del repo |
+| Codex en la nube | Las de plugins y las subidas en ChatGPT como ZIP (Plugins, Skills). La documentación dice que también las del repo | [openai/codex#52266](https://github.com/openai/codex/issues/52266), abierta y reproducida hasta el 2026-12-28: no detecta las de `.agents/skills`, aunque puede abrirlas si se le da la ruta. Puede que tampoco cargue solo el `AGENTS.md` del repo: nómbralo en el mensaje de arranque |
+| Antigravity, [agentes remotos](https://antigravity.google/docs/remote-agents) | `.agents/skills` del repo y las personales subidas a la cuenta. Carga solo `AGENTS.md` y `GEMINI.md` del repo | El push que documenta es el del panel Review Changes; no dice si el agente puede hacerlo por su cuenta |
+
 ## Ficha conocida: Claude en el PC de Juan
 
 Comprobada el 2026-12-27; pudo cambiar. Vale para cualquier repo.
 
-En los dos modos:
+En todos los modos:
 - Compactación automática a 300.000 tokens (`autoCompactWindow`), `COMPACT_CONTEXT_THRESHOLD=250000` y `ECC_CONTEXT_WINDOW_TOKENS=1000000`; `ecc:strategic-compact` avisa a los 250.000.
 - `i-have-adhd` siempre activa (archivo `.i-have-adhd-always`).
 - `git-guardrails`: bloquea push forzado, borrado, mirror y prune, `reset --hard`, `clean`, `branch -D` y descartes de todo el árbol; deja pasar el push normal.

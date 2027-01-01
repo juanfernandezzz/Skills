@@ -9,7 +9,7 @@ Proyecto nuevo:
 4. Segundo lote: `AGENTS.md`, el archivo que lo apunta si hace falta, `.gitattributes` y la rama de memoria con `PLAN-MAESTRO.md` v1 y el `.lore/` inicial que redacta el Chat, con las decisiones tomadas hasta ahí, y los chequeos con su job en el CI.
 5. Desde ahí, las etapas de `etapas.md`.
 
-Cambio de agente a mitad de proyecto: cierra el lote abierto con su informe, corre la ficha con el agente nuevo, ajusta las skills que no tenga y entrega el lote siguiente con el mismo HANDOFF. El plan, las specs y la evidencia no cambian.
+Cambio de agente a mitad de proyecto: cierra el lote abierto con su informe, corre la ficha con el agente nuevo, ajusta las skills que no tenga y entrega el lote siguiente con el mismo HANDOFF. El plan, las specs y la evidencia no cambian. Si el lote queda a medias, o los proveedores se van a turnar, usa el modo `multiagente`.
 
 Plantilla de instrucciones del proyecto:
 
@@ -17,7 +17,7 @@ Plantilla de instrucciones del proyecto:
 PROYECTO NOMBRE
 QUÉ ES: una o dos oraciones, la tecnología y el repo.
 MÉTODO: al abrir cada hilo, carga la skill «orquestar-proyecto-con-agentes» y aplícala entera.
-MODO: por defecto (relevo directo y context-mode), o codemode.
+MODO: por defecto (relevo directo y context-mode), codemode o multiagente.
 ROLES: Director, Chat del proyecto, Agente de código y Revisor, con el producto de cada uno. Quién asesora en qué.
 FUENTE DE VERDAD: todo en el repo del proyecto. En la rama de memoria, PLAN-MAESTRO.md y la memoria .lore/, único registro del estado; en la rama principal, AGENTS.md.
 VALORES, EN ORDEN: 1. El valor propio del proyecto. 2. Trabajo autónomo. 3. Human-on-the-loop.
